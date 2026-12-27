@@ -8,6 +8,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
 ## [Unreleased]
 
+## [2.7.0] — 2026-12-27
+
+- Find 16 existing skills by task, with examples, selection advice and links to the original authors.
+- Ask Skill Factory for a suitable existing skill before building a new one.
+- Introduce skills with a copyable meeting example and bilingual illustrated guides. Pair test remains available as an optional download.
+
 ## [2.6.0] — 2026-12-27
 
 - Open Pair test in a browser to check two JSON replies, see changed and stable fields, and import or export your own case. Includes five starter pairs and optional Node tests.

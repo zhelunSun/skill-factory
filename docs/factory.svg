@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="310" viewBox="0 0 1280 310" role="img" aria-labelledby="title desc">
+  <title id="title">Skill Factory</title>
+  <desc id="desc">A small robot arm assembles reusable skills on a conveyor belt. A field guide to agent skills.</desc>
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.5" fill="#44655f" opacity=".24"/></pattern>
+    <pattern id="tread" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="skewX(-23)"><path d="M2 0v22" stroke="#b6dfc8" stroke-width="4"/></pattern>
+    <linearGradient id="fade"><stop stop-color="#f8f5e9"/><stop offset="1" stop-color="#f8f5e9" stop-opacity="0"/></linearGradient>
+    <g id="spark" fill="#ffb837" stroke="#132f32" stroke-width="3"><path d="M0 -19Q2 -2 16 0Q2 2 0 19Q-2 2 -16 0Q-2 -2 0 -19Z"/></g>
+    <g id="bolt" fill="#fff8e9" stroke="#173235" stroke-width="3"><circle r="7"/><path d="M-3 3L3 -3"/></g>
+    <g id="wheel"><circle r="12" fill="#567976"/><circle r="4" fill="#ede8cf" stroke="none"/></g>
+    <g id="card">
+      <path d="M0 10L10 0H58L75 17V85L65 93H0Z" fill="#153536"/>
+      <path d="M0 8H49L65 25V93H0Z" fill="currentColor"/>
+      <path d="M49 8V25H65M49 8L58 0M65 25L75 17" fill="none"/>
+      <path d="M14 68H48M14 78H35" stroke-width="4"/>
+    </g>
+  </defs>
+  <rect x="2" y="2" width="1276" height="306" rx="24" fill="#f8f5e9" stroke="#b0bdb4" stroke-width="3"/>
+  <rect x="465" y="5" width="810" height="300" rx="21" fill="url(#dots)"/>
+  <rect x="460" y="5" width="351" height="300" fill="url(#fade)"/>
+  <g font-family="Arial,Helvetica,sans-serif" fill="#123235">
+    <g transform="translate(62 51)">
+      <path d="M0 6V22H24V0H7Z" fill="#193737"/>
+      <path d="M2 3H21V20H2Z" fill="#a7e5c1" stroke="#123235" stroke-width="3"/>
+      <path d="M8 9H27V26H8Z" fill="#ffb83a" stroke="#123235" stroke-width="3"/>
+    </g>
+    <text x="108" y="73" font-family="Consolas,monospace" font-size="19" font-weight="bold" letter-spacing="3">AGENT SKILLS  /  FIELD GUIDE</text>
+    <text x="54" y="182" font-size="94" font-weight="900" textLength="548" lengthAdjust="spacingAndGlyphs" letter-spacing="-5">Skill Factory</text>
+    <text x="62" y="246" font-size="32" letter-spacing="-.6">Find a skill or build your own.</text>
+  </g>
+  <g stroke="#123235" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M682 273H1220" stroke-width="3"/>
+    <path d="M801 273V242H828V273M1154 273V242H1181V273" fill="#749891"/>
+    <rect x="724" y="203" width="488" height="47" rx="23" fill="#143839"/>
+    <rect x="712" y="196" width="492" height="46" rx="23" fill="#f7f2df"/>
+    <path d="M752 208H1164V230H752Z" fill="#517974" stroke="none"/>
+    <path d="M752 208H1164V230H752Z" fill="url(#tread)" stroke="none"/>
+    <use href="#wheel" x="738" y="219"/><use href="#wheel" x="1178" y="219"/>
+    <path d="M647 272V229L661 214H758L774 229V272Z" fill="#153536"/>
+    <path d="M648 229H757V272H648Z" fill="#f5b43f"/>
+    <path d="M656 242H674M656 252H674M656 262H674"/>
+    <use href="#bolt" x="738" y="251"/>
+    <path d="M689 211V167L748 78L783 92L735 183V214Z" fill="#db672e"/>
+    <path d="M675 214V171L732 76L769 93L717 182V214Z" fill="#ffba42"/>
+    <path d="M694 174L738 105" stroke="#fff0a6" stroke-width="7"/>
+    <circle cx="697" cy="191" r="20" fill="#f8f2de"/>
+    <use href="#bolt" x="697" y="191"/>
+    <path d="M739 57L869 41L898 60L886 91L753 105Z" fill="#ec7e40"/>
+    <path d="M739 57L866 41L883 56L875 79L754 93Z" fill="#ffbc40"/>
+    <path d="M785 62L833 56" stroke="#fff1ad" stroke-width="7"/>
+    <circle cx="748" cy="81" r="34" fill="#153536"/>
+    <circle cx="743" cy="77" r="30" fill="#a7e1bb"/>
+    <circle cx="743" cy="77" r="17" fill="#fffbef"/>
+    <use href="#bolt" x="743" y="77"/>
+    <path d="M862 67H880V109H862Z" fill="#8cb2a7"/>
+    <circle cx="871" cy="62" r="21" fill="#fff8e7"/>
+    <use href="#bolt" x="871" y="62"/>
+    <path d="M867 99L845 108L837 122M877 99L898 108L905 121" fill="none" stroke-width="8"/>
+    <g transform="translate(836 107) rotate(-8 36 41) scale(.83)">
+      <use href="#card" color="#ff8c65"/>
+      <path d="M14 33H39M14 43H49M14 53H46" fill="none" stroke-width="5"/>
+    </g>
+    <path d="M942 166h22m-8 -8l8 8-8 8M1063 166h22m-8 -8l8 8-8 8" fill="none" stroke-width="4"/>
+    <g transform="translate(982 102)">
+      <use href="#card" color="#afded4"/>
+      <path d="M23 35L14 43L23 51M42 35L51 43L42 51M36 31L29 55" fill="none"/>
+    </g>
+    <g transform="translate(1104 102)">
+      <use href="#card" color="#ffce62"/>
+      <path d="M15 43L27 54L48 32" fill="none" stroke-width="7"/>
+    </g>
+    <use href="#spark" x="1117" y="63"/><use href="#spark" x="1202" y="102"/>
+    <circle cx="1151" cy="81" r="4" fill="#f48254" stroke-width="2"/>
+    <path d="M795 148l-12 -6M794 160h-17M801 137l-7 -12M934 61h18m-9 -9v18" fill="none" stroke-width="3"/>
+  </g>
+</svg>

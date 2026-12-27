@@ -1,14 +1,32 @@
 ---
 name: skill-factory
-description: Pick a skill creator, build or upgrade an agent skill, or make a pair of JSON test cases for one. 选工具、新建或升级技能、制作配对测试。
+description: Find an agent skill by task, explain skills, pick a creator, build or update a skill, or test it with a pair of prompts. 找技能、选工具、创建与测试。
 metadata:
-  version: "2.6.0"
+  version: "2.7.0"
 ---
 
 # Skill Factory
 
 Start with the user's task and the intended host. Reuse any decisions already made.
 If they only need the underlying task performed once, do that directly.
+
+## Find a skill · 按任务找现成技能
+
+When someone wants an existing skill or asks which tool fits, start with the
+[task catalog](references/catalog.md) or [中文目录](references/catalog_zh.md).
+Ask what they have and what they want to produce if that affects the choice.
+For example, drafting a proposal from notes differs from editing a Word file.
+
+Recommend one match, link to the original instructions, explain a limitation
+and offer a trial prompt using a harmless example. If their task spans two
+steps, say where to switch tools. If no entry fits, say so. Offer a direct
+prompt for one-off tasks or a custom skill for recurring work. Don't install
+anything just because someone asked for a recommendation.
+
+For newcomers, explain a skill through their own repeated task. Show which
+decision the instructions preserve, when the agent should load them and
+whether the task requires separate tools or access. Avoid test formats
+unless the user asks for evaluation.
 
 ## Pick a creator · 选工具
 

@@ -1,6 +1,6 @@
 # Which skill creator fits this job?
 
-[English quick start](../README.md) · [中文入口](../README_zh.md)
+[Home](../README.md) · [中文入口](../README_zh.md) · [Find an existing skill](catalog.md)
 
 Start with what you have. The links go to upstream tools and instructions.
 You can use this page on its own. No plugins or API keys are needed to browse it.
