@@ -1,0 +1,11 @@
+{
+  "name": "Support handoff",
+  "a": {
+    "prompt": "Extract ticket_id (string), assigned_to (string or null) and escalated (boolean). Return only JSON.\nTicket T-42 was assigned to Aya. Escalation was requested but is still pending.",
+    "expected": {"ticket_id": "T-42", "assigned_to": "Aya", "escalated": false}
+  },
+  "b": {
+    "prompt": "Extract ticket_id (string), assigned_to (string or null) and escalated (boolean). Return only JSON.\nTicket T-42 was assigned to Aya. Escalation was confirmed as complete.",
+    "expected": {"ticket_id": "T-42", "assigned_to": "Aya", "escalated": true}
+  }
+}

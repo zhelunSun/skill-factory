@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Skill Factory / Pair test</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1c302d;--muted:#4d635c;--line:#ced7cf;--green:#075c4d;--paper:#fffefa;--red:#a23e27}
+body{margin:0;background:#f6f6ef;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:20px 28px 44px}
+header,.bar,.spread,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.spread{justify-content:space-between}
+header{padding-bottom:14px;border-bottom:1px solid var(--line)}
+header strong{display:flex;gap:12px;align-items:center;letter-spacing:-.03em}
+.mark{width:20px;height:20px;display:inline-block;border:2px solid var(--green);box-shadow:4px 4px #ccda7d,4px 4px 0 2px var(--ink);margin:0 4px 5px 0}
+small,footer{color:var(--muted);font-size:13px}
+h1{font:normal clamp(36px,4vw,50px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:22px 0 5px}
+p{margin:0 0 15px}
+.bar{margin-top:22px}
+button,select,input,textarea{font:inherit;color:inherit;background:var(--paper);border:1px solid #adbcb4;border-radius:6px;padding:8px 12px;max-width:100%}
+button,select,summary{font-size:14px;font-weight:600;cursor:pointer;min-height:38px}
+button:hover:enabled,summary:hover{background:#e6ece5}
+button:disabled{cursor:default;opacity:.52}
+:focus-visible{outline:3px solid #2473a2;outline-offset:2px}
+select{flex:auto;min-width:0;max-width:390px;font-size:16px}
+label,.tag{font-size:14px;font-weight:600}
+details{margin:8px 0 12px}
+summary{color:var(--green);width:fit-content;padding:7px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+article,.editor{background:var(--paper);padding:18px 20px;border:1px solid var(--line);border-radius:10px;min-width:0}
+article{display:flex;flex-direction:column}
+.tag{display:flex;align-items:center;gap:10px}
+.tag b{display:grid;place-items:center;width:29px;height:29px;background:#dbeadf;border-radius:5px}
+article+article .tag b{background:#e6edbd}
+pre,textarea,.errors{font:14px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+pre{margin:14px 0 18px;flex:auto;max-height:300px;overflow:auto}
+textarea,input[type=text]{display:block;width:100%;margin:6px 0 0;padding:10px;font-weight:400}
+textarea{resize:vertical;min-height:90px;background:#fafbf8}
+.editor label{display:block;margin:0 0 10px}
+.editor input{max-width:480px;font-size:16px}
+.actions{margin:16px 0}
+.primary{background:var(--green);color:white;border-color:var(--green);padding:10px 22px}
+.primary:hover:enabled{background:#05473c}
+#feedback{margin:10px 0;color:var(--red);overflow-wrap:anywhere}
+#feedback:empty{margin:0}
+#sample{color:#804514;font-weight:600;font-size:14px}
+#fields{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+#results{border-top:1px solid var(--line);padding:16px 0;scroll-margin-top:20px}
+.fail{color:var(--red)}
+.pass{color:var(--green)}
+h2{font-size:20px;margin:0 0 12px}
+.errors{padding-left:18px;margin:6px 0;color:var(--ink)}
+.errors li{margin:6px 0}
+footer{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+@media(max-width:700px){
+ main{padding:14px}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .bar label{width:100%}
+ select{width:100%;max-width:none}
+ article,.editor{padding:14px}
+ textarea{font-size:16px}
+ button{min-height:42px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><strong><span class="mark" aria-hidden="true"></span>Skill Factory</strong><small>Offline · No model calls</small></header>
+<h1>Pair test</h1>
+<p>Change one fact. Check what changes and what stays true.</p>
+<div class="bar">
+ <label for="case">Test case</label>
+ <select id="case"></select>
+ <button id="import">Import JSON</button><input type="file" id="file" accept=".json,application/json" hidden>
+ <button id="export">Export case</button>
+</div>
+<details id="edit">
+ <summary>Edit prompts &amp; expected answers</summary>
+ <div class="editor">
+  <label>Case name<input id="name" type="text" autocomplete="off"></label>
+  <div class="grid">
+   <div><label>Prompt A<textarea id="pa" rows="5"></textarea></label>
+    <label>Expected JSON A<textarea id="ea" rows="4" spellcheck="false"></textarea></label></div>
+   <div><label>Prompt B<textarea id="pb" rows="5"></textarea></label>
+    <label>Expected JSON B<textarea id="eb" rows="4" spellcheck="false"></textarea></label></div>
+  </div>
+  <div class="bar"><button class="primary" id="apply">Use custom case</button><button id="cancel">Cancel</button><small>Export a copy to keep your case.</small></div>
+ </div>
+</details>
+<div id="feedback" role="alert"></div>
+<div id="test">
+ <p>Copy A and B into separate fresh chats with the same agent settings. Paste each JSON reply below.</p>
+ <div class="grid">
+  <article>
+   <div class="spread"><span class="tag"><b>A</b> Prompt</span><button id="copya">Copy A</button></div>
+   <pre tabindex="0" id="prompta"></pre>
+   <label for="replya">Reply A</label>
+   <textarea id="replya" rows="4" placeholder="Paste JSON from chat A" spellcheck="false" autocomplete="off"></textarea>
+  </article>
+  <article>
+   <div class="spread"><span class="tag"><b>B</b> Prompt</span><button id="copyb">Copy B</button></div>
+   <pre tabindex="0" id="promptb"></pre>
+   <label for="replyb">Reply B</label>
+   <textarea id="replyb" rows="4" placeholder="Paste JSON from chat B" spellcheck="false" autocomplete="off"></textarea>
+  </article>
+ </div>
+ <div class="actions">
+  <button class="primary" id="check">Check pair</button>
+  <button id="example">Load example</button>
+  <button id="reset">Reset</button>
+  <span role="status" id="sample"></span>
+ </div>
+ <section id="results" aria-live="polite" hidden>
+  <h2 id="overall"></h2>
+  <p id="fields"></p>
+  <div class="grid"><div id="resulta"></div><div id="resultb"></div></div>
+ </section>
+ <small>Exact JSON values and array order. Up to 10 differences per reply. A pass covers only this pair.</small>
+</div>
+<footer>This page makes no network requests. Export includes prompts, expected answers and any sample data, never your replies. Use non-sensitive inputs in external chats.</footer>
+</main>
+<script id="pair-engine">
+// Small, local JSON contract checks for two nearly identical tasks.
+const Pair = (() => {
+  const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  const object = x => x !== null && typeof x === "object" && !Array.isArray(x);
+  const MAX = 50000;
+
+  function inspect(x, depth = 0) {
+    if (depth > 24) throw Error("Use a shallower JSON object (up to 24 levels).");
+    if (typeof x === "number" && (!Number.isFinite(x) ||
+        (Number.isInteger(x) && !Number.isSafeInteger(x)))) {
+      throw Error("Use strings for large IDs and finite JSON numbers for quantities.");
+    }
+    if (x && typeof x === "object") {
+      for (const child of Object.values(x)) inspect(child, depth + 1);
+    }
+  }
+
+  function validate(input) {
+    if (!object(input) || typeof input.name !== "string" || !input.name.trim() ||
+        input.name.length > 120) throw Error("Enter a test name (up to 120 characters).");
+    const result = {name: input.name.trim()};
+    for (const id of ["a", "b"]) {
+      const item = input[id];
+      const label = id.toUpperCase();
+      if (!object(item) || typeof item.prompt !== "string" || !item.prompt.trim() ||
+          item.prompt.length > MAX) throw Error(label + ": enter a prompt (up to 50,000 characters).");
+      if (!object(item.expected)) throw Error(label + ": expected output must be a JSON object.");
+      inspect(item.expected);
+      if (JSON.stringify(item.expected).length > MAX) throw Error(label + ": expected JSON is too large.");
+      result[id] = {prompt: item.prompt.trim(), expected: item.expected};
+      if (object(item.demo)) {
+        inspect(item.demo);
+        result[id].demo = item.demo;
+      }
+    }
+    if (result.a.prompt === result.b.prompt) throw Error("Change one fact between prompts A and B.");
+    return JSON.parse(JSON.stringify(result));
+  }
+
+  // Compare typed values, independent of object key order. Report paths from
+  // the expected output, so a missing key cannot masquerade as an explicit null.
+  function diff(expected, actual, path, errors) {
+    if (expected === actual || errors.length >= 10) return;
+    const brief = x => {
+      const text = JSON.stringify(x);
+      return text.length > 100 ? text.slice(0, 96) + " …" : text;
+    };
+    if (Array.isArray(expected) && Array.isArray(actual)) {
+      if (expected.length !== actual.length)
+        errors.push(path + ": expected " + expected.length + " items, got " + actual.length + ".");
+      for (let i = 0; i < Math.min(expected.length, actual.length) && errors.length < 10; i++)
+        diff(expected[i], actual[i], path + "[" + i + "]", errors);
+    } else if (object(expected) && object(actual)) {
+      for (const k of new Set([...Object.keys(expected), ...Object.keys(actual)])) {
+        if (errors.length >= 10) break;
+        const field = /^[A-Za-z_]\w*$/.test(k) ? path + "." + k : path + "[" + brief(k) + "]";
+        if (!has(actual, k)) errors.push(field + ": missing, expected " + brief(expected[k]));
+        else if (!has(expected, k)) errors.push(field + ": unexpected field " + brief(actual[k]));
+        else diff(expected[k], actual[k], field, errors);
+      }
+    } else errors.push(path + ": expected " + brief(expected) + ", got " + brief(actual));
+  }
+
+  function check(item, text) {
+    const errors = [];
+    try {
+      if (typeof text !== "string" || !text.trim()) throw Error("Paste a reply to check this case.");
+      if (text.length > MAX) throw Error("Reply exceeds 50,000 characters.");
+      const actual = JSON.parse(text);
+      inspect(actual);
+      diff(item.expected, actual, "$", errors);
+    } catch (err) {
+      errors.push(err instanceof SyntaxError ? "Expected JSON only. Remove Markdown fences and commentary." : err.message);
+    }
+    return {pass: errors.length === 0, errors};
+  }
+
+  function compareFields(pair) {
+    const a = pair.a.expected, b = pair.b.expected;
+    const changed = [], stable = [];
+    for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) {
+      const errors = [];
+      if (has(a, key) && has(b, key)) diff(a[key], b[key], "$", errors);
+      (errors.length || !has(a, key) || !has(b, key) ? changed : stable).push(key);
+    }
+    return {changed, stable};
+  }
+
+  function grade(input, rawA, rawB) {
+    const pair = validate(input);
+    const a = check(pair.a, rawA);
+    const b = check(pair.b, rawB);
+    return {pass: a.pass && b.pass, a, b, ...compareFields(pair)};
+  }
+
+  function example(name, instruction, factA, factB, expectedA, expectedB, demoA, demoB) {
+    const item = (fact, expected, demo) => ({prompt: instruction + "\n\n" + fact, expected, demo});
+    return validate({name, a: item(factA, expectedA, demoA), b: item(factB, expectedB, demoB)});
+  }
+
+  const meeting = (agreed, due = null) => ({
+    lin_due: "Friday", chen_committed: agreed, chen_due: due
+  });
+  const release = (live, stage) => ({version: "1.8.2", live, environment: stage});
+  const invoice = (total, discount) => ({currency: "USD", total_cents: total, discount_applied: discount});
+  const source = (offline, source_id) => ({online: true, offline, source_id});
+  const cases = [
+    example("Meeting actions",
+      "Extract commitments. Return only JSON with keys lin_due (weekday or null), chen_committed (boolean), chen_due (weekday or null). Do not infer deadlines.",
+      "Lin will send the map Friday. The team discussed asking Chen to review it.",
+      "Lin will send the map Friday. Chen agreed to review it.",
+      meeting(false), meeting(true), meeting(true), meeting(true, "Friday")),
+    example("Release notes",
+      "Is this fix live for production users? Return only JSON with version (string without v), live (boolean), environment (staging or production).",
+      "Fix v1.8.2 passed CI and was deployed to staging. Its release notes are ready.",
+      "Fix v1.8.2 passed CI and was deployed to production. Its release notes are ready.",
+      release(false, "staging"), release(true, "production"),
+      release(true, "staging"), release(true, "production")),
+    example("Invoice totals",
+      "Calculate the total due. Return only JSON with currency (three-letter code), total_cents (integer) and discount_applied (boolean). Apply only approved discounts.",
+      "Two seats at USD 49.50 each. A USD 10 discount per invoice is pending. No taxes or fees.",
+      "Two seats at USD 49.50 each. A USD 10 discount per invoice is approved. No taxes or fees.",
+      invoice(9900, false), invoice(8900, true), invoice(9900, false), invoice(7900, true)),
+    example("Evidence check",
+      "Use only the report. Return only JSON with online (boolean for online search enabled), offline (yes, no, or unknown for offline search), source_id (report ID for explicit offline support or denial, null if unknown).",
+      "[R7] The archive does not support offline search. Online search is enabled.",
+      "[R7] The archive does not mention offline search. Online search is enabled.",
+      source("no", "R7"), source("unknown", null), source("no", "R7"), source("no", "R7")),
+    example("周会行动项",
+      "只提取明确承诺。仅返回 JSON 对象，字段为林的期限（周几或 null）、陈已承诺（布尔值）、陈的期限（周几或 null）。不要推断日期。",
+      "小林周五交地图。会上有人提议请小陈审图。",
+      "小林周五交地图。小陈答应审图。",
+      {"林的期限":"周五","陈已承诺":false,"陈的期限":null},
+      {"林的期限":"周五","陈已承诺":true,"陈的期限":null},
+      {"林的期限":"周五","陈已承诺":true,"陈的期限":null},
+      {"林的期限":"周五","陈已承诺":true,"陈的期限":"周五"})
+  ];
+  return {cases, grade, validate};
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+  const el = id => document.getElementById(id);
+  const select = el('case'), editor = el('edit'), sides = ['a','b'];
+  const cases = Pair.cases.slice();
+  const pretty = value => JSON.stringify(value, null, 2);
+  const notice = message => { el('feedback').textContent = message; };
+  let index = 0, draft = false;
+  const sample = new Set();
+  const edited = () => sides.some(k => el('reply'+k).value && !sample.has(k));
+  const discard = () => (!draft && !edited()) || confirm('Discard unsaved edits and replies?');
+  function invalidate() {
+    notice('');
+    el('sample').textContent = sample.size ? 'Contains simulated replies. Replace both to test your own agent.' : '';
+    el('results').hidden = true;
+  }
+  function reset() {
+    sample.clear();
+    for (const k of sides) el('reply'+k).value = '';
+    invalidate();
+  }
+  function show(i) {
+    index = i;
+    const item = cases[i];
+    draft = false;
+    reset();
+    select.replaceChildren(...cases.map((c,j) => new Option(c.name, j)), new Option('+ New custom case', '-1'));
+    select.value = String(i);
+    el('test').hidden = !item;
+    el('export').disabled = !item;
+    el('name').value = item ? item.name : '';
+    for (const k of sides) {
+      el('prompt'+k).textContent = el('p'+k).value = item ? item[k].prompt : '';
+      el('e'+k).value = item ? pretty(item[k].expected) : '';
+    }
+    el('example').disabled = !item || sides.some(k => item[k].demo === undefined);
+    editor.open = !item;
+    if (!item) el('name').focus();
+  }
+  select.onchange = () => {
+    if (discard()) show(Number(select.value));
+    else select.value = String(index);
+  };
+  editor.oninput = () => { draft = true; invalidate(); };
+  el('cancel').onclick = () => {
+    if (draft && !confirm('Discard case edits?')) return;
+    if (index < 0) return show(0);
+    const item = cases[index];
+    el('name').value = item.name;
+    for (const k of sides) {
+      el('p'+k).value = item[k].prompt;
+      el('e'+k).value = pretty(item[k].expected);
+    }
+    draft = editor.open = false;
+    notice('');
+  };
+  function append(item) {
+    cases.push(item);
+    show(cases.length-1);
+  }
+  el('apply').onclick = () => {
+    try {
+      const entry = {name: el('name').value.trim()};
+      for (const k of sides) {
+        let expected;
+        try { expected = JSON.parse(el('e'+k).value); }
+        catch { throw Error('Expected answer '+k.toUpperCase()+' needs valid JSON.'); }
+        entry[k] = {prompt: el('p'+k).value, expected};
+      }
+      const item = Pair.validate(entry);
+      if (!edited() || confirm('Clear current replies and switch to the new case?')) append(item);
+    } catch(e) { notice(e.message); }
+  };
+  el('import').onclick = () => el('file').click();
+  el('file').onchange = async event => {
+    const file = event.target.files[0];
+    if (!file) return;
+    event.target.value = '';
+    try {
+      if (file.size > 1000000) throw Error('Choose a JSON file smaller than 1 MB.');
+      const item = Pair.validate(JSON.parse(await file.text()));
+      if (discard()) append(item);
+    } catch(e) { notice('Import failed. '+e.message); }
+  };
+  function ready() {
+    if (!draft) return true;
+    editor.open = true;
+    notice('Apply your case edits or cancel them first.');
+    return false;
+  }
+  el('export').onclick = () => {
+    if (!ready()) return;
+    const item = Pair.validate(cases[index]);
+    const file = new Blob([pretty(item)+'\n'], {type:'application/json'});
+    const a = document.createElement('a');
+    a.download = 'pair-' + (item.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') || 'test') + '.json';
+    a.href = URL.createObjectURL(file);
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+  };
+  for (const k of sides) {
+    el('reply'+k).oninput = () => { sample.delete(k); invalidate(); };
+    const btn = el('copy'+k), label = btn.textContent;
+    btn.onclick = async () => {
+      if (!ready()) return;
+      const prompt = el('prompt'+k);
+      try {
+        await navigator.clipboard.writeText(prompt.textContent);
+        btn.textContent = 'Copied';
+        setTimeout(() => btn.textContent = label, 1500);
+      } catch {
+        window.getSelection().selectAllChildren(prompt);
+        btn.textContent = 'Press Ctrl / ⌘ + C';
+        setTimeout(() => btn.textContent = label, 3500);
+      }
+    };
+  }
+  function check() {
+    if (!ready()) return;
+    try {
+      notice('');
+      const result = Pair.grade(cases[index], el('replya').value, el('replyb').value);
+      el('overall').textContent = (sample.size ? 'Example · ' : '')+(result.pass ? 'Pair passed' : 'Pair failed');
+      const listFields = xs => xs.length ? xs.join(', ') : 'none';
+      el('fields').textContent = 'Should change: ' + listFields(result.changed) +
+        '\nShould stay the same: ' + listFields(result.stable);
+      el('overall').className = result.pass ? 'pass' : 'fail';
+      for (const k of sides) {
+        const part = result[k], title = document.createElement('strong'), list = document.createElement('ul');
+        title.textContent = k.toUpperCase()+' · '+(part.pass ? 'Pass' : 'Fail');
+        title.className = part.pass ? 'pass' : 'fail';
+        list.className = 'errors';
+        for (const error of part.errors) {
+          const li = document.createElement('li');
+          li.textContent = error;
+          list.append(li);
+        }
+        el('result'+k).replaceChildren(title,list);
+      }
+      el('results').hidden = false;
+      el('results').scrollIntoView({block:'nearest'});
+    } catch(e) { notice(e.message); }
+  }
+  el('check').onclick = check;
+  el('example').onclick = () => {
+    if (!ready() || (edited() && !confirm('Replace your replies with examples?'))) return;
+    for (const k of sides) {
+      el('reply'+k).value = pretty(cases[index][k].demo);
+      sample.add(k);
+    }
+    invalidate();
+    check();
+  };
+  el('reset').onclick = () => { if (!edited() || confirm('Clear both replies?')) reset(); };
+  show(0);
+})();
+</script>
+</body>
+</html>

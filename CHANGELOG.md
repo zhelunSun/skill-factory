@@ -8,6 +8,18 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
 ## [Unreleased]
 
+## [2.6.0] — 2026-12-27
+
+- Open Pair test in a browser to check two JSON replies, see changed and stable fields, and import or export your own case. Includes five starter pairs and optional Node tests.
+- Ask Skill Factory for an importable test pair based on a real task.
+- Add a creator guide with a portable brief and two meeting-note examples.
+- Keep new and upgrade requests local by default. Separate release targets
+  from permission to edit. Retire the duplicate SOP and machine-specific paths.
+- Replace unavailable examples and timing promises with a self-contained demo.
+- Read the working version from `metadata.version` in SKILL.md. Integrations
+  reading the old top-level version field need to follow the new path.
+  The local name and existing ClawHub slug are unchanged.
+
 ## [2.5.0] — 2026-06-06
 
 ### Summary

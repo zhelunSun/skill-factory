@@ -1,72 +1,36 @@
-# Skill Factory — ClawHub Listing
+# Skill Factory on ClawHub
 
-**Slug:** `skillfactory`  
-**Display Name:** Skill Factory  
-**Version:** 2.3.0  
-**License:** MIT  
-**Author:** PandaBro666
+| Identifier | Value |
+|---|---|
+| Local folder and skill name | `skill-factory` |
+| Existing registry slug | `skillfactory` |
+| Public listing | [@zhelunsun/skillfactory](https://clawhub.ai/zhelunsun/skills/skillfactory) |
 
----
+The working version lives in [SKILL.md](SKILL.md) under `metadata.version`.
+For released versions check [GitHub tags](https://github.com/zhelunSun/skill-factory/tags)
+and the [registry record](https://clawhub.ai/api/v1/skills/skillfactory) separately.
 
-## One-Line Pitch
+## GitHub package
 
-The machine that builds skills — because making a skill from scratch shouldn't feel like reinventing the wheel every time.
+The GitHub release contains a standalone `pair-test.html` and a ZIP with a
+single `skill-factory/` directory. Include only these files:
 
----
+- `SKILL.md`, `pair-test.html`
+- `references/creators.md`, `references/example.json`
+- `README.md`, `README_zh.md`, `docs/pair-test.png`
+- `CLAWHUB.md`, `CHANGELOG.md`, `LICENSE`
 
-## What It Does
+Run the Node tests from the source repository before packaging. Check the
+archive contents against the list, then verify the assets after upload.
 
-Skill Factory is your skill-making buddy. You bring an idea (or a URL), it handles the rest:
+## ClawHub is a separate release
 
-- **Lock the scope** — 3 quick questions to make sure you're building the right thing
-- **Gather the goods** — fetches source material automatically
-- **Distill the signal** — turns noise into structured SKILL.md + references
-- **Ship it** — packages everything into a versioned, GitHub-ready repo
-- **Keep it fresh** — structured upgrade workflow so your skills don't rot at v1.0
+This GitHub project uses [MIT](LICENSE). [ClawHub requires MIT-0](https://docs.openclaw.ai/clawhub/skill-format#license).
+The GitHub ZIP is for GitHub distribution only. A ClawHub update needs
+separate authorization from the rights holder and consistent licensing
+throughout the package.
 
-No boilerplate templates. No "what now?" moments. Just say the word and it works.
-
----
-
-## When to Use
-
-- You have a skill idea but don't know how to start
-- You want to turn scattered notes or bookmarks into a proper skill
-- You need to bring an existing skill up to date with new sources
-- You're preparing something for GitHub or ClawHub
-- You have a skill sitting at v1.0 and want to grow it without messing up
-
----
-
-## Quick Start
-
-Just tell your Claw:
-
-```
-New skill: [name], [1-2 sentences], [source URL (optional)]
-```
-
-Example:
-```
-New skill: prompt-engineering, best practices from Anthropic and OpenAI
-```
-
-Or to upgrade an existing one:
-```
-Upgrade skill: [name], [what to add], [new source URL (optional)]
-```
-
----
-
-## Tags
-
-`meta-skill` `skill-authoring` `openclaw` `agent-engineering` `workflow-automation` `knowledge-distillation`
-
----
-
-## Links
-
-- **Repository:** https://github.com/zhelunSun/skill-factory
-- **English README:** [README.md](README.md)
-- **中文说明:** [README_zh.md](README_zh.md)
-- **Changelog:** [CHANGELOG.md](CHANGELOG.md)
+For an authorized registry release, preserve the existing owner and slug,
+verify the supported file types and links, and run a [CLI dry run](https://docs.openclaw.ai/clawhub/cli)
+with the intended version. Keep drafts and host state out of the package.
+Verify the live version and download contents before announcing the update.

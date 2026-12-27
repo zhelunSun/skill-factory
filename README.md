@@ -1,144 +1,59 @@
 # Skill Factory
 
-> **Idea go in. Versioned, publishable skill come out. 10 minutes.**
+Choose a skill creator. Then test a decision your agent keeps getting wrong.
 
-The meta-skill that turns any useful prompt, workflow, or doc into a reusable agent skill — structured, versioned, ClawHub-ready.
+[**Download Pair test**](https://github.com/zhelunSun/skill-factory/releases/download/v2.6.0/pair-test.html) · [Creator guide](references/creators.md) · [中文说明](README_zh.md) · [Agent instructions](SKILL.md)
 
-[![Version](https://img.shields.io/badge/version-2.5.0-blue.svg)](CHANGELOG.md)
-[![Stars](https://img.shields.io/badge/dynamic/json?color=yellow&label=stars&query=stargazers_count&url=https://api.github.com/repos/zhelunSun/skill-factory)](https://github.com/zhelunSun/skill-factory)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![中文说明](https://img.shields.io/badge/README-中文版-orange.svg)](README_zh.md)
+## Change one fact. Does the right field change?
 
----
+| Meeting note | Did Chen commit? | Chen's deadline |
+|---|---|---|
+| Lin will send the map Friday. The team discussed asking Chen to review it. | No | Unknown |
+| Lin will send the map Friday. Chen agreed to review it. | Yes | Unknown |
 
-## Before / After
+Only the commitment should change. If your assistant copies Lin's Friday
+deadline to Chen, it fails the second case even if it got the owner right.
 
-```
-BEFORE (pain):
-User: "my agent output too verbose. can i make it short but keep tech detail?"
-Agent: <writes a giant SKILL.md, forgets version, no changelog, can't publish>
-Result: A messy file. No version. No README. ClawHub? Forget it.
+1. Open the downloaded HTML file in your browser. Click **Load example** for a simulated failure. No account, install or model key needed.
+2. Click **Reset**. Send **Copy A** and **Copy B** to two fresh chats with the same agent settings. Paste each JSON reply and click **Check pair**.
+3. To test a change to a skill, repeat with the previous version or without the skill. Record which cases improved or regressed. The page checks the two replies you provide. It does not run a model or track previous runs.
 
-AFTER (10 minutes):
-New skill: token-saver, cut fluff, keep technical accuracy
-→ BRIEF.md (locked spec)
-→ SKILL.md (282 lines, triggers, golden rules)
-→ CHANGELOG.md (versioned)
-→ README.md + README_zh.md (bilingual)
-→ LICENSE (MIT)
-→ v1.0.0 tag
-→ ClawHub-ready repo
-```
+[![Pair test catches a false commitment and an invented deadline](docs/pair-test.png)](https://github.com/zhelunSun/skill-factory/releases/download/v2.6.0/pair-test.html)
 
-**From idea → published skill. Every file. Every version. 10 minutes.**
+**Bring your own task.** Edit either prompt and the answer keys in the page, or give an agent [SKILL.md](SKILL.md) and [the example file](references/example.json), then ask:
 
----
+> Make an importable pair test for my changelog assistant. A merged fix may still be unreleased. Keep the ticket number fixed. Save the case as changelog.json.
 
-## Why It Works
+Review the expected answers, then **Import JSON**. **Export case** saves a reusable fixture without your replies. The page works offline. Use non-sensitive data when sending prompts to an external agent.
 
-Skill Factory is not "a better prompt." It is a **structured pipeline** that any AI agent can follow.
+The check compares JSON objects by key and value, including types and array order. Use unique keys and strings for IDs. A two-case pass says nothing about action history, automatic skill activation or general quality. See [the guide](references/creators.md) for broader evaluations.
 
-| Problem | Without Skill Factory | With Skill Factory |
-|---------|----------------------|-------------------|
-| Fuzzy ideas | Agent guesses scope, over-builds | **Phase 0 three-question lock** |
-| Forgotten knowledge | Missed concepts during distillation | **Mandatory source re-read** |
-| Scattered files | Can't publish | **Independent repo per skill** |
-| Stagnant v1.0 | No upgrade path | **Structured 1→N workflow** |
-| Version chaos | "v2 final final v3" | **Semantic versioning rules** |
+## Pick a creator
 
-The "machine that builds machines" isn't a metaphor — it's the product. Any Claw instance with this skill loaded can build production-quality skills.
+| I want to… | Start with |
+|---|---|
+| Scaffold an empty folder | [Vercel skills](https://github.com/vercel-labs/skills) |
+| Package a recurring Codex workflow | [OpenAI Skill Creator](https://github.com/openai/skills/blob/main/skills/.system/skill-creator/SKILL.md) |
+| Compare two versions or fix a trigger | [Anthropic Skill Creator](https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md) |
+| Turn a recurring failure into a test | [Superpowers writing-skills](https://github.com/obra/superpowers/blob/main/skills/writing-skills/SKILL.md) |
+| Get a brief I can use with any of them | [Try the worked example](references/creators.md#copy-this-into-your-preferred-creator) |
 
----
+If you only need the task once, try a direct prompt first. For repeat work,
+ask Skill Factory to draft or upgrade a local skill and include a test pair.
 
-## Factory Output
+## Optional installation
 
-Skills built with Skill Factory, in production today:
+Get the [clean skill package](https://github.com/zhelunSun/skill-factory/releases/download/v2.6.0/skill-factory.zip) and extract it. For OpenClaw, run these commands from the directory containing the extracted `skill-factory` folder, outside your target workspace:
 
-| Skill | What It Does |
-|-------|-------------|
-| **[harness](https://github.com/zhelunSun/harness)** v1.2 | Agent-first engineering knowledge base |
-| **[nova-reader](https://github.com/zhelunSun/nova-reader)** v1.1 | Academic paper deep-reading workflow |
-
----
-
-## Quick Install
-
-```bash
-# From ClawHub (recommended)
-claw skill install skillfactory
-
-# From GitHub
-git clone https://github.com/zhelunSun/skill-factory.git ~/.workbuddy/skills/skillfactory
+```sh
+openclaw skills install ./skill-factory --as skill-factory
+openclaw skills list
 ```
 
-Restart your session. Skill auto-loads.
+Check that the host lists the skill. See the [CLI reference](https://docs.openclaw.ai/cli/skills).
+For WorkBuddy, place the reviewed package in its configured skills directory
+under `skill-factory/`. [Package contents and registry mapping](CLAWHUB.md).
 
----
+[Releases](https://github.com/zhelunSun/skill-factory/releases) and [ClawHub](https://clawhub.ai/zhelunsun/skills/skillfactory) can differ. Use the GitHub assets for this version. Creators are linked, not bundled.
 
-## Quick Start
-
-Send your AI agent:
-
-```
-New skill: [name], [1-2 sentences], [source URL (optional)]
-```
-
-Agent enters **Phase 0** immediately. 30 seconds: spec locked. 10 minutes: skill shipped.
-
----
-
-## How It Works
-
-**Four phases. Zero guesswork.**
-
-| Phase | Name | Duration | Output |
-|-------|------|----------|--------|
-| 0 | Capture | 30s | `BRIEF.md` — locked spec, 3 questions |
-| 1 | Collect | 1-2 min | `raw/` — auto-fetched source material |
-| 2 | Distill | 5 min | `SKILL.md` + `references/` (verified) |
-| 3 | Publish | 2 min | versioned repo, ClawHub-ready |
-
-Full SOP in [SKILL.md](SKILL.md).
-
----
-
-## Maintaining Skills (1→N)
-
-Skill Factory is not only 0→1. Structured upgrade workflow:
-
-```
-Upgrade skill: [name], [change request], [new source URL (optional)]
-```
-
-1. **Inspect** — reads existing state
-2. **Classify** — determines PATCH / MINOR / MAJOR
-3. **Propose** — upgrade plan before changes
-4. **Apply** — updates files, CHANGELOG, version
-5. **Summary** — reports what changed
-
-No more "v2 final final v3" chaos.
-
----
-
-## Repo Structure
-
-```
-skill-factory/
-├── SKILL.md         # Full SOP — 4 phases, versioning, publishing
-├── README.md        # This file
-├── README_zh.md     # 中文版
-├── CHANGELOG.md
-├── LICENSE          # MIT
-├── inbox/           # Drop zone for raw ideas
-└── wip/             # Work-in-progress
-    └── <skill>/
-        ├── BRIEF.md
-        ├── raw/
-        └── draft/
-```
-
----
-
-## License
-
-MIT — fork it, adapt it, build your own factory.
+[Changes](CHANGELOG.md) · [MIT](LICENSE) · Maintainers can run `node --test tests/pair.test.cjs` in the source checkout (Node 18+).
