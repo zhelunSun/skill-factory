@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/factory.svg" width="100%" alt="Skill Factory · A field guide to agent skills"></p>
+<p align="center"><img src="docs/factory-a7.png" width="100%" alt="Skill Factory · A field guide to agent skills"></p>
 
 <p align="center">
   <a href="README_zh.md">中文</a> · <a href="references/catalog.md"><b>16 skills</b></a> · <a href="references/creators.md">Creators</a> · <a href="https://github.com/zhelunSun/skill-factory/releases/download/v2.7.0/skill-factory.zip">v2.7.0 ZIP</a>

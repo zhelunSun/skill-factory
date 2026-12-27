@@ -16,7 +16,7 @@ The GitHub release contains a standalone `pair-test.html` and a ZIP with a
 single `skill-factory/` directory. Include only these files:
 
 - `SKILL.md`, `pair-test.html`
-- `references/catalog.md`, `references/catalog_zh.md`, `docs/factory.svg`
+- `references/catalog.md`, `references/catalog_zh.md`, `docs/factory-a7.png`
 - `references/creators.md`, `references/example.json`
 - `README.md`, `README_zh.md`, `docs/pair-test.png`
 - `CLAWHUB.md`, `CHANGELOG.md`, `LICENSE`

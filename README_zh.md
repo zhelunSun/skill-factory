@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/factory.svg" width="100%" alt="Skill Factory · 认识 Agent Skills，找一个现成的，或者自己动手做"></p>
+<p align="center"><img src="docs/factory-a7.png" width="100%" alt="Skill Factory · 认识 Agent Skills，找一个现成的，或者自己动手做"></p>
 
 <p align="center">
   <a href="README.md">English</a> · <a href="references/catalog_zh.md"><b>技能库</b></a> · <a href="references/creators.md">创作工具</a> · <a href="https://github.com/zhelunSun/skill-factory/releases/download/v2.7.0/skill-factory.zip">v2.7.0 下载</a>
